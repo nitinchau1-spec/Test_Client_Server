@@ -1,0 +1,51 @@
+import socket
+## Socket library in Python...
+
+HOST = '127.0.0.1'   # server IP
+## In real life example, this wont be 127.0.0.1 but remote server's IP address )
+
+PORT = 5000
+## Port number should be known to both Server and Client..
+
+msg = "Hello"
+
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+## SOCK_STREAM indicates a stream-oriented socket that uses TCP and provides reliable, ordered data delivery
+# AF_INET Address family (IPv4), other options are AF_INET6 for IPv6 + few more...
+
+s.connect((HOST, PORT))
+### s is an object of type socket and connect is a method (one of the methods) of that object
+
+### Enter an infinte loop.. As long as both users want to chat ...
+## If user types "exit", the client will stop communication and exit
+
+while True:
+    # Client sends first
+    msg = input("Client: ")
+    if msg.lower() == 'exit':
+        break
+    s.sendall(msg.encode())
+## Encode is required because socket object works on bytes... Not ASCII/string
+
+    # Then client receives
+    data = s.recv(1024)
+    if not data:
+        break
+    print("Server:", data.decode())
+
+s.close()
+
+######################## ##################
+
+"""
+print(type(msg))
+print("msg =", msg)
+
+b = msg.encode()
+
+print(type(b))
+print(list(b))
+
+exit
+"""
+

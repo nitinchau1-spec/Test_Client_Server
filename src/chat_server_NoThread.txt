@@ -1,0 +1,42 @@
+import socket
+
+HOST = '0.0.0.0'   # listen on all interfaces
+## Host machine (server or client) may have WIFi as well as Ethernet (multiple of them)
+
+PORT = 5000
+## server will listen on this port and client should connect on this port
+
+server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server_socket.bind((HOST, PORT))
+
+server_socket.listen(1)
+# The argument 1 is called the backlog.
+## It specifies the maximum number of incoming connection requests that can wait in the queue before 
+## the server accepts them.
+### This is ok for 1 client and 1 server
+### But in case of many clients connecting with one server, 
+### 
+
+print("Server waiting for connection...")
+
+conn, addr = server_socket.accept()
+print("Connected by", addr)
+### arguments returned by server are client address(es)..
+
+
+while True:
+    # Server receives first
+    data = conn.recv(1024)
+    if not data:
+        break
+
+    print("Client:", data.decode())
+
+    # Then server sends reply
+    msg = input("Server: ")
+    if msg.lower() == 'exit':
+        break
+    conn.sendall(msg.encode())
+
+conn.close()
+server_socket.close()
